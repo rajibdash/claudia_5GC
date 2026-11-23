@@ -14,13 +14,13 @@ of them (N2 and N3); all other interfaces remain internal.
 
 ```
                       ┌──────────────────────────────────────────────────┐
-                      │                 5GC Server                        │
-                      │                                                    │
+                      │                 5GC Server                       │
+                      │                                                  │
   gNB ──── N2 (NGAP) ──► AMF  :38412/SCTP (172.30.1.0/24 in dev)         │
        ──── N3 (GTP-U) ──► UPF  :2152/UDP   (172.30.3.100 in dev)        │
-                      │    │                                               │
-                      │    └── N6 (TUN upfgtp0) ──► Internet / DN         │
-                      │                                                    │
+                      │    │                                             │
+                      │    └── N6 (TUN upfgtp0) ──► Internet / DN        │
+                      │                                                  │
                       │  Internal SBI (172.30.0.0/24): NRF/AUSF/UDM/...  │
                       └──────────────────────────────────────────────────┘
 ```
