@@ -5,13 +5,15 @@ This doc captures the high-level design decisions. For what is implemented, see 
 
 ## Reference architecture
 
+> **Diagram key:** Blue = RAN; purple = control plane; green = user plane; orange = data networks; gray = external management/AF; yellow = persistence. Solid arrows are 3GPP reference points; dotted lines show logical signaling, storage, or management relationships.
+
 ```mermaid
 flowchart LR
-  subgraph RAN
+  subgraph RAN["RAN"]
     UE -- Uu --> gNB
   end
 
-  subgraph CP[Control Plane]
+  subgraph CP["Control Plane"]
     NRF
     AMF
     SMF
@@ -26,19 +28,19 @@ flowchart LR
     LMF
   end
 
-  subgraph UP[User Plane]
+  subgraph UP["User Plane"]
     UPF
   end
 
-  subgraph DN[Data Networks]
+  subgraph DN["Data Networks"]
     Internet
     IMS
   end
 
   subgraph TOOLS["Management plane (non-3GPP)"]
-    MCP[MCP server]
-    PORTAL[mgmt-portal]
-    OBS[Loki / Prometheus / Grafana / Jaeger]
+    MCP["MCP server"]
+    PORTAL["mgmt-portal"]
+    OBS["Loki / Prometheus / Grafana / Jaeger"]
   end
 
   AF["AF (external)"]
@@ -72,8 +74,26 @@ flowchart LR
   PG -.- UDR & AMF & SMF
   REDIS -.- AMF & NRF
   TOOLS -. "metrics, logs, traces, NF APIs" .-> CP
-```
 
+  classDef ran fill:#dbeafe,stroke:#2563eb,color:#111827,stroke-width:2px
+  classDef core fill:#f3e8ff,stroke:#7c3aed,color:#111827,stroke-width:1.5px
+  classDef userplane fill:#dcfce7,stroke:#16a34a,color:#111827,stroke-width:2px
+  classDef datanetwork fill:#ffedd5,stroke:#ea580c,color:#111827,stroke-width:1.5px
+  classDef platform fill:#f1f5f9,stroke:#64748b,color:#111827
+  classDef storage fill:#fef9c3,stroke:#ca8a04,color:#111827
+
+  class UE,gNB ran
+  class NRF,AMF,SMF,AUSF,UDM,UDR,PCF,NSSF,SMSF,BSF,NEF,LMF core
+  class UPF userplane
+  class Internet,IMS datanetwork
+  class MCP,PORTAL,OBS,AF platform
+  class PG,REDIS storage
+  style RAN fill:#eff6ff,stroke:#93c5fd
+  style CP fill:#faf5ff,stroke:#c4b5fd
+  style UP fill:#f0fdf4,stroke:#86efac
+  style DN fill:#fff7ed,stroke:#fdba74
+  style TOOLS fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:4 4
+```
 All control-plane NFs register with and discover each other through the NRF (Nnrf edges omitted for readability).
 
 ### Reference points
